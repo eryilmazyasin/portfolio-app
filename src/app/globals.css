@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "lenis/dist/lenis.css";
 
 @font-face {
   font-family: Geist;
@@ -46,6 +47,19 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-geist-sans);
+
+  /* Graphite & Signal: renksiz grafit zemin, hafif sıcak kâğıt beyazı metin ve yalnızca canlı,
+     etkileşimli noktalarda kullanılan tek bir camgöbeği sinyal. Sıcak nötrler soğuk vurguyu dengeler. */
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-bone: var(--bone);
+  --color-ash: var(--ash);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -84,262 +98,329 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
+/* Site tek bir sinematik koyu tema olarak tasarlandı; shadcn token'ları da aynı palete bağlanır. */
+:root,
+.dark {
   --font-geist-sans: Geist, Arial, sans-serif;
   --font-geist-mono: "Geist Mono", monospace;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+
+  --ink: #0a0a0b;
+  --ink-2: #121213;
+  --ink-3: #1a1a1c;
+  --bone: #ecebe6;
+  --ash: #8d8b86;
+  --line: rgb(236 235 230 / 0.12);
+  --signal: #00fbff;
+
+  --background: var(--ink);
+  --foreground: var(--bone);
+  --card: var(--ink-2);
+  --card-foreground: var(--bone);
+  --popover: var(--ink-2);
+  --popover-foreground: var(--bone);
+  --primary: var(--bone);
+  --primary-foreground: var(--ink);
+  --secondary: var(--ink-3);
+  --secondary-foreground: var(--bone);
+  --muted: var(--ink-3);
+  --muted-foreground: var(--ash);
+  --accent: var(--ink-3);
+  --accent-foreground: var(--bone);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: var(--line);
+  --input: rgb(236 235 230 / 0.16);
+  --ring: var(--signal);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: var(--ink-2);
+  --sidebar-foreground: var(--bone);
+  --sidebar-primary: var(--signal);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--ink-3);
+  --sidebar-accent-foreground: var(--bone);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--signal);
+  color-scheme: dark;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground selection:bg-slate-900 selection:text-white;
-  }
   html {
     @apply font-sans;
-    scroll-padding-top: 6rem;
+    background: var(--ink);
+  }
+  body {
+    @apply bg-ink text-bone;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: var(--signal);
+    color: var(--ink);
   }
 }
 
-@layer components {
-  .hero-grid {
-    --grid-x: 50%;
-    --grid-y: 50%;
-    --pointer-x: 50%;
-    --pointer-y: 50%;
-    mask-image: linear-gradient(to bottom, black, transparent 85%);
-  }
+/* ---------- Global atmosfer ---------- */
 
-  .hero-grid__base,
-  .hero-grid__spotlight {
-    background-image:
-      linear-gradient(to right, rgb(148 163 184 / 10%) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(148 163 184 / 10%) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
+/* Tüm sayfaya yayılan film grenini tek bir sabit katmanda çizer; pointer olaylarını engellemez. */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -100%;
+  z-index: 90;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 1s steps(6) infinite;
+}
 
-  .hero-grid__glow,
-  .hero-grid__spotlight,
-  .hero-grid__intersection {
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-6%, 4%); }
+  40% { transform: translate(4%, -8%); }
+  60% { transform: translate(-10%, 2%); }
+  80% { transform: translate(8%, 6%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- Preloader ---------- */
+
+/* JS hiç çalışmazsa kullanıcının içerik önünde kalmaması için CSS tabanlı güvenlik çıkışı. */
+.preloader {
+  animation: preloader-fallback 0.6s ease 5s forwards;
+}
+
+.preloader[data-ready="true"] {
+  animation: none;
+}
+
+@keyframes preloader-fallback {
+  to {
     opacity: 0;
-    transition: opacity 240ms ease;
+    visibility: hidden;
   }
+}
 
-  .hero-grid__glow {
-    background: radial-gradient(
-      320px circle at var(--pointer-x) var(--pointer-y),
-      rgb(99 102 241 / 10%),
-      transparent 72%
-    );
-  }
+/* Terminal imleci: yumuşak geçiş olmadan, gerçek bir terminal gibi açılıp kapanır. */
+.caret {
+  animation: caret-blink 1.05s steps(1) infinite;
+}
 
-  .hero-grid__spotlight {
-    background-image:
-      linear-gradient(to right, rgb(99 102 241 / 55%) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(99 102 241 / 55%) 1px, transparent 1px);
-    mask-image: radial-gradient(
-      190px circle at var(--pointer-x) var(--pointer-y),
-      black,
-      transparent 78%
-    );
-  }
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
 
-  .hero-grid__intersection {
-    left: var(--grid-x);
-    top: var(--grid-y);
-    width: 7px;
-    height: 7px;
-    border: 1px solid rgb(99 102 241 / 75%);
-    border-radius: 9999px;
-    background: rgb(255 255 255 / 90%);
-    box-shadow:
-      0 0 0 4px rgb(99 102 241 / 10%),
-      0 0 18px rgb(99 102 241 / 55%);
-    transform: translate(-50%, -50%);
-  }
+/* ---------- Hero ismi ---------- */
 
-  .hero-grid[data-active="true"] .hero-grid__glow,
-  .hero-grid[data-active="true"] .hero-grid__spotlight,
-  .hero-grid[data-active="true"] .hero-grid__intersection {
+/*
+ * WebGL isim katmanı devraldığında DOM harfleri görünmez olur ama yerinde kalır (ekran okuyucu,
+ * seçim ve yerleşim için). Scroll dalışı başlayınca HeroCanvas --name-solid'i 1'e taşır ve keskin
+ * DOM metni geri gelir.
+ */
+[data-glass] [data-char] {
+  color: rgb(236 235 230 / var(--name-solid, 0));
+  text-shadow: none !important;
+}
+
+/* ---------- Hero kelime alanı ---------- */
+
+/* Kelime dokusu intro bittikten sonra yukarıdan aşağı taranarak açılır. */
+.token-field__base {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.token-field[data-revealed] .token-field__base {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------- Deneyim nokta ızgarası ---------- */
+
+/*
+ * 12px aralıklı ince noktalar; satırın sağından sola doğru söner. Işık katmanı aynı ızgarayı sinyal
+ * renginde çizer ve yalnızca imlecin çevresindeki dairede görünür (--dot-x / --dot-y ExperienceRow'dan gelir).
+ */
+.exp-dots {
+  background-image: radial-gradient(circle at 6px 6px, rgb(236 235 230 / 0.17) 0.8px, transparent 1.25px);
+  background-size: 12px 12px;
+  background-position: right top;
+  mask-image: linear-gradient(to left, #000 20%, transparent 100%);
+}
+
+.exp-dots__glow {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 6px 6px, rgb(0 251 255 / 0.95) 1px, transparent 1.5px);
+  background-size: 12px 12px;
+  background-position: right top;
+  mask-image: radial-gradient(circle 180px at var(--dot-x, -999px) var(--dot-y, -999px), #000 0%, rgb(0 0 0 / 0.4) 45%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+@media (hover: hover) {
+  :hover > .exp-dots > .exp-dots__glow {
     opacity: 1;
   }
-
-  .dark .hero-grid__glow {
-    background: radial-gradient(
-      320px circle at var(--pointer-x) var(--pointer-y),
-      rgb(129 140 248 / 13%),
-      transparent 72%
-    );
-  }
-
-  .dark .hero-grid__spotlight {
-    background-image:
-      linear-gradient(to right, rgb(129 140 248 / 65%) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(129 140 248 / 65%) 1px, transparent 1px);
-  }
-
-  .dark .hero-grid__intersection {
-    border-color: rgb(165 180 252 / 85%);
-    background: rgb(224 231 255 / 95%);
-    box-shadow:
-      0 0 0 4px rgb(129 140 248 / 12%),
-      0 0 20px rgb(129 140 248 / 70%);
-  }
-
-  @media (hover: none), (pointer: coarse) {
-    .hero-grid__glow,
-    .hero-grid__spotlight,
-    .hero-grid__intersection {
-      display: none;
-    }
-  }
 }
 
-@keyframes scroll-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(1.375rem);
-  }
+/* ---------- Başlık satır maskeleri ---------- */
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/*
+ * SplitText her satırı bir maskeye sarar. Sıkı satır aralığında (0.95) maske, Türkçe aksanları (İ, Ş, ğ)
+ * ve alt uzantıları (g, y, p) keser. Maske dikeyde genişletilir; negatif margin yerleşimi aynı tutar.
+ * Kardeş blokların negatif margin'leri birleşip (collapse) en büyüğüne indiği için üst ve alt pay
+ * yalnızca ilk/son satırda ayrı, aradaki satırlarda tek bir üst margin olarak verilir.
+ */
+.split-line-mask {
+  padding: 0.24em 0.08em 0.26em;
+  margin: -0.5em -0.08em 0;
 }
 
-@keyframes experience-timeline-progress {
-  from {
-    transform: scaleY(0);
-  }
-
-  to {
-    transform: scaleY(1);
-  }
+.split-line-mask:first-child {
+  margin-top: -0.24em;
 }
 
-@keyframes experience-timeline-node {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgb(14 165 233 / 0%);
-    transform: scale(1);
-  }
-
-  45%,
-  60% {
-    box-shadow:
-      0 0 0 5px rgb(14 165 233 / 14%),
-      0 0 20px rgb(14 165 233 / 32%);
-    transform: scale(1.18);
-  }
+.split-line-mask:last-child {
+  margin-bottom: -0.26em;
 }
 
-.experience-timeline__progress {
-  display: none;
-  background: linear-gradient(to bottom, rgb(56 189 248), rgb(99 102 241));
-  box-shadow: 0 0 12px rgb(56 189 248 / 35%);
-  transform-origin: top;
+/* ---------- Özel imleç ---------- */
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
 }
 
-@supports (animation-timeline: view()) {
-  [data-scroll-reveal] {
-    animation: scroll-reveal 1ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-range: entry 0% cover 24%;
-    animation-timeline: view();
-  }
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text !important;
+}
 
-  .experience-timeline {
-    view-timeline-axis: block;
-    view-timeline-name: --experience-timeline;
-  }
+.cursor-ring__label {
+  transition: opacity 0.3s ease;
+}
 
-  .experience-timeline__progress {
-    display: block;
-    animation: experience-timeline-progress 1ms linear both;
-    animation-range: entry 15% exit 72%;
-    animation-timeline: --experience-timeline;
-  }
+/* ---------- Hover "roll" metin efekti ---------- */
 
-  [data-timeline-node] {
-    animation: experience-timeline-node 1ms ease-in-out both;
-    animation-range: entry 15% exit 85%;
-    animation-timeline: view();
-  }
+/* Her harf text-shadow ile alt kopyasını taşır; hover'da yukarı kayarak kopya görünür. */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  height: 1.15em;
+  line-height: 1.15em;
+  vertical-align: top;
+}
+
+.roll__char {
+  display: inline-block;
+  text-shadow: 0 1.15em currentColor;
+  transition: transform 0.6s var(--ease-expo);
+  transition-delay: calc(var(--i) * 14ms);
+  white-space: pre;
+}
+
+.roll-trigger:hover .roll__char,
+.roll-trigger:focus-visible .roll__char {
+  transform: translateY(-1.15em);
+}
+
+/* ---------- Bölüm etiketi ---------- */
+
+.eyebrow {
+  font-family: var(--font-geist-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+/* Vurgu kelimeleri satır içi kod gibi monospace yazılır; sitenin yazılım diliyle aynı sesi taşır. */
+.accent-code {
+  font-family: var(--font-geist-mono);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
+/* ---------- Outline metin ---------- */
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(236 235 230 / 0.45);
+}
+
+/* ---------- Proje kart görselleri ---------- */
+
+.project-visual__blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.project-visual__blob--a {
+  animation: blob-drift-a 14s ease-in-out infinite alternate;
+}
+
+.project-visual__blob--b {
+  animation: blob-drift-b 18s ease-in-out infinite alternate;
+}
+
+@keyframes blob-drift-a {
+  from { transform: translate(-10%, -6%) scale(1); }
+  to { transform: translate(18%, 12%) scale(1.25); }
+}
+
+@keyframes blob-drift-b {
+  from { transform: translate(12%, 10%) scale(1.1); }
+  to { transform: translate(-16%, -14%) scale(0.9); }
+}
+
+.project-visual__grid {
+  background-image:
+    linear-gradient(to right, rgb(236 235 230 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(236 235 230 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* ---------- Scroll göstergesi ---------- */
+
+.scroll-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bone);
+  transform: translateY(-100%);
+  animation: scroll-line 2.2s var(--ease-quart) infinite;
+}
+
+@keyframes scroll-line {
+  0% { transform: translateY(-100%); }
+  50% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-scroll-reveal] {
+  .grain,
+  .caret,
+  .project-visual__blob,
+  .scroll-line::after {
     animation: none;
   }
 
-  .experience-timeline__progress,
-  [data-timeline-node] {
-    animation: none;
+  .roll__char {
+    transition: none;
   }
 }

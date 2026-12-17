@@ -20,8 +20,8 @@ export default function AppleIcon() {
           height: "100%",
           overflow: "hidden",
           borderRadius: 40,
-          color: "#f8fafc",
-          backgroundColor: "#090d16",
+          color: "#ecebe6",
+          backgroundColor: "#0a0a0b",
           fontFamily: "sans-serif",
         }}
       >
@@ -36,7 +36,7 @@ export default function AppleIcon() {
             height: 150,
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(52, 211, 153, 0.32) 0%, rgba(52, 211, 153, 0) 70%)",
+              "radial-gradient(circle, rgba(0, 251, 255, 0.32) 0%, rgba(0, 251, 255, 0) 70%)",
           }}
         />
         <div
@@ -44,7 +44,7 @@ export default function AppleIcon() {
             position: "absolute",
             inset: 8,
             display: "flex",
-            border: "1px solid rgba(148, 163, 184, 0.18)",
+            border: "1px solid rgba(230, 237, 237, 0.16)",
             borderRadius: 33,
           }}
         />
@@ -67,13 +67,13 @@ export default function AppleIcon() {
             }}
           >
             <span>Y</span>
-            <span style={{ color: "#34d399" }}>E</span>
+            <span style={{ color: "#00fbff" }}>E</span>
           </div>
           <div
             style={{
               display: "flex",
               marginTop: 12,
-              color: "#94a3b8",
+              color: "#8d8b86",
               fontSize: 13,
               fontWeight: 700,
               letterSpacing: "0.22em",

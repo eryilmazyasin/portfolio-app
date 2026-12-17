@@ -10,14 +10,14 @@
     "skills": "Yetenekler",
     "experience": "Deneyim",
     "projects": "Projeler",
-    "contact": "İletişime geç",
-    "homeLabel": "Ana bölüme git",
+    "contact": "Konuşalım",
     "role": "Frontend · Full Stack",
     "mainNavigationLabel": "Ana navigasyon",
     "openMenu": "Menüyü aç",
     "navigationTitle": "Navigasyon",
     "navigationDescription": "Portfolyo bölümlerini keşfedin.",
-    "mobileNavigationLabel": "Mobil navigasyon"
+    "mobileNavigationLabel": "Mobil navigasyon",
+    "menu": "Menü"
   },
   "Hero": {
     "badge": "Yeni proje ve roller için uygun",
@@ -26,21 +26,20 @@
     "ctaProjects": "Projeleri incele",
     "ctaAbout": "Hakkımda",
     "ctaSkills": "Yeteneklerim",
-    "location": "İstanbul, Türkiye",
     "explore": "Keşfet",
-    "scrollLabel": "Sonraki bölüme kaydır"
+    "scrollLabel": "Sonraki bölüme kaydır",
+    "tagline": "Piksel hassasiyetindeki arayüzlerden arkasındaki sunuculara kadar *hızlı ve özenli* web ürünleri tasarlayıp geliştiriyorum.",
+    "scroll": "Kaydır",
+    "role1": "Frontend & Full-Stack Geliştirici",
+    "role2": "Arayüz Mühendisi",
+    "role3": "Next.js & React Uzmanı",
+    "role4": "Ürün Odaklı Geliştirici"
   },
   "GithubStats": {
     "liveProfile": "Canlı GitHub profili",
     "repositories": "Repo",
     "followers": "Takipçi",
     "profileLabel": "{username} GitHub profilini aç"
-  },
-  "LiveStatusBadge": {
-    "activeStatus": "Aktif olarak geliştiriyor ve katkı sağlıyor",
-    "contributions": "Bu yıl {count}+ katkı",
-    "repositories": "{count} public repository",
-    "profileLabel": "{username} canlı GitHub aktivitesini aç"
   },
   "Skills": {
     "sectionTitle": "Uzmanlık Alanları",
@@ -56,7 +55,9 @@
     "devopsDesc": "Konteyner altyapıları, bulut platformları ve otomatik teslimat süreçleri.",
     "toolingTitle": "Tooling",
     "toolingDesc": "Build sistemleri, kod kalitesi süreçleri ve tasarım iş birliği araçları.",
-    "otherDesc": "Ürün yaşam döngüsü boyunca kullanılan destekleyici teknolojiler."
+    "otherDesc": "Ürün yaşam döngüsü boyunca kullanılan destekleyici teknolojiler.",
+    "label": "Teknolojiler",
+    "heading": "Production'da *güvendiğim* araçlar."
   },
   "Experience": {
     "sectionTitle": "Kariyer Yolculuğu",
@@ -72,7 +73,12 @@
     "previousRole": "Frontend Developer",
     "previousPeriod": "Önceki deneyim · Toplam 2,5+ yıl",
     "previousDescription": "E-ticaret ürünleri ve kurumsal web projeleri için yeniden kullanılabilir, ölçeklenebilir ve kullanıcı odaklı arayüz mimarileri geliştirdim.",
-    "itemLabel": "Deneyim {number}"
+    "itemLabel": "Deneyim {number}",
+    "label": "Deneyim",
+    "heading": "Mühendis olarak *büyüdüğüm* yerler.",
+    "toggle": "Detayları aç/kapat",
+    "hotelBadge": "Kendi freelance projem · Desteği sürüyor",
+    "hotelDetail": "Freelance olarak kendim üstlendiğim bir proje: sistemi ilk günden tasarlayıp geliştirdim; bugün de bakımını, teknik desteğini ve yeni geliştirmelerini sürdürüyorum."
   },
   "Projects": {
     "sectionTitle": "Seçilmiş Çalışmalar",
@@ -85,7 +91,15 @@
     "githubSoon": "GitHub bağlantısı yakında",
     "liveDemoSoon": "Canlı demo bağlantısı yakında",
     "githubAria": "{project} projesini GitHub'da görüntüle",
-    "liveDemoAria": "{project} canlı demosunu aç"
+    "liveDemoAria": "{project} canlı demosunu aç",
+    "label": "Seçilmiş işler",
+    "heading": "Geliştirip *yayına aldığım* işler.",
+    "viewCursor": "Aç",
+    "private": "Özel proje",
+    "archiveLabel": "Arşiv",
+    "archiveNote": "// bulunamadı, ama unutulmadı",
+    "archiveText": "Burada yalnızca bugün hâlâ yayında olan işler var. Çalıştığım şirketlerde geliştirdiğim sayısız projenin kimi kampanyası bitince, kimi ürünü değişince yayından kalktı; bağlantıları artık 404 veriyor. Ama bana öğrettikleri, buradaki her projenin içinde.",
+    "archiveLink": "Daha fazlası GitHub'da"
   },
   "Contact": {
     "eyebrow": "Birlikte çalışalım",
@@ -109,6 +123,15 @@
     "socialNavigationLabel": "Sosyal medya bağlantıları",
     "backToTop": "Başa dön",
     "emailSubject": "Portfolyo iletişim — {name}",
-    "emailBody": "İsim: {name}\nE-posta: {email}\n\nMesaj:\n{message}"
+    "emailBody": "İsim: {name}\nE-posta: {email}\n\nMesaj:\n{message}",
+    "label": "İletişim",
+    "heading": "Birlikte *akılda kalan* bir şey yapalım.",
+    "circle": "Bana yaz",
+    "localTime": "Yerel saat",
+    "socials": "Bağlantılar"
+  },
+  "About": {
+    "label": "Hakkımda",
+    "manifesto": "Ben Yasin — arayüzleri bir *zanaat* olarak gören bir frontend mühendisiyim. {years}+ yıldır karmaşık ürünleri *zahmetsiz* hissettiren deneyimlere dönüştürüyorum: hızlı açılan, kolay kullanılan ve ölçeklenmek için kurgulanmış. React mimarisinden Node.js servislerine ve Docker dağıtımlarına kadar ilk commit'ten production'a tüm yolculuğu sahipleniyorum."
   }
 }

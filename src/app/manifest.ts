@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Yasin Eryılmaz — Frontend and Full-Stack Developer portfolio.",
     start_url: "/",
     display: "standalone",
-    background_color: "#020617",
-    theme_color: "#0f172a",
+    background_color: "#0a0a0b",
+    theme_color: "#0a0a0b",
     // Manifest aynı dinamik PNG rotalarını kullanır; tarayıcı ve ana ekran ikonları tek marka kaynağından üretilir.
     icons: [
       {

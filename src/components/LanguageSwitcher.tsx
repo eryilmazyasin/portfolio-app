@@ -1,10 +1,8 @@
 "use client"
 
-import { Languages } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { usePathname, useRouter } from "next/navigation"
 
-import { Button } from "@/components/ui/button"
 
 const ONE_YEAR_IN_SECONDS = 60 * 60 * 24 * 365
 
@@ -32,15 +30,15 @@ export function LanguageSwitcher() {
   const nextLocale = locale === "en" ? "TR" : "EN"
 
   return (
-    <Button
+    <button
       aria-label={t("switchTo", { locale: nextLocale })}
-      className="h-9 rounded-xl border-white/70 bg-white/70 px-3 text-xs font-semibold tracking-[0.08em] text-slate-700 shadow-sm backdrop-blur-xl hover:border-slate-200 hover:bg-white hover:text-slate-950 dark:border-white/10 dark:bg-slate-900/75 dark:text-slate-300 dark:hover:border-white/20 dark:hover:bg-slate-800 dark:hover:text-white"
+      className="font-mono text-[0.7rem] uppercase tracking-[0.16em]"
       onClick={toggleLanguage}
-      size="sm"
-      variant="outline"
+      type="button"
     >
-      <Languages aria-hidden="true" data-icon="inline-start" />
-      {nextLocale}
-    </Button>
+      <span className={locale === "en" ? "opacity-100" : "opacity-40 transition-opacity hover:opacity-100"}>EN</span>
+      <span className="mx-1.5 opacity-40">/</span>
+      <span className={locale === "tr" ? "opacity-100" : "opacity-40 transition-opacity hover:opacity-100"}>TR</span>
+    </button>
   )
 }

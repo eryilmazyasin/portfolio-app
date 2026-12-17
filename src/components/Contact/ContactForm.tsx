@@ -30,24 +30,24 @@ export function ContactForm() {
   return (
     <form
       action={formAction}
-      className="space-y-5 text-left"
+      className="space-y-8 text-left"
       ref={formRef}
     >
       {/* Bot Tuzağı: Kullanıcı görmez, botlar doldurursa Action DB'ye kaydetmeden başarılı döner */}
       <div className="hidden" aria-hidden="true">
         <input type="text" name="botField" tabIndex={-1} autoComplete="off" />
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-8 sm:grid-cols-2">
         <div className="space-y-2">
           <label
-            className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="block font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ash"
             htmlFor="name"
           >
             {t("nameLabel")}
           </label>
           <Input
             autoComplete="name"
-            className="h-12 rounded-lg border border-slate-300 bg-white px-4 shadow-sm transition-colors hover:border-slate-400 focus-visible:border-slate-500 dark:border-white/10 dark:bg-slate-900/70 dark:text-white dark:hover:border-white/20 dark:focus-visible:border-slate-600"
+            className="h-12 rounded-none border-0 border-b border-line bg-transparent px-0 text-base text-bone shadow-none transition-colors placeholder:text-ash/60 hover:border-bone/30 focus-visible:border-signal focus-visible:ring-0 dark:bg-transparent"
             id="name"
             maxLength={100}
             minLength={2}
@@ -59,14 +59,14 @@ export function ContactForm() {
 
         <div className="space-y-2">
           <label
-            className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="block font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ash"
             htmlFor="email"
           >
             {t("emailLabel")}
           </label>
           <Input
             autoComplete="email"
-            className="h-12 rounded-lg border border-slate-300 bg-white px-4 shadow-sm transition-colors hover:border-slate-400 focus-visible:border-slate-500 dark:border-white/10 dark:bg-slate-900/70 dark:text-white dark:hover:border-white/20 dark:focus-visible:border-slate-600"
+            className="h-12 rounded-none border-0 border-b border-line bg-transparent px-0 text-base text-bone shadow-none transition-colors placeholder:text-ash/60 hover:border-bone/30 focus-visible:border-signal focus-visible:ring-0 dark:bg-transparent"
             id="email"
             maxLength={254}
             name="email"
@@ -79,13 +79,13 @@ export function ContactForm() {
 
       <div className="space-y-2">
         <label
-          className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+          className="block font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ash"
           htmlFor="subject"
         >
           {t("subjectLabel")}
         </label>
         <Input
-          className="h-12 rounded-lg border border-slate-300 bg-white px-4 shadow-sm transition-colors hover:border-slate-400 focus-visible:border-slate-500 dark:border-white/10 dark:bg-slate-900/70 dark:text-white dark:hover:border-white/20 dark:focus-visible:border-slate-600"
+          className="h-12 rounded-none border-0 border-b border-line bg-transparent px-0 text-base text-bone shadow-none transition-colors placeholder:text-ash/60 hover:border-bone/30 focus-visible:border-signal focus-visible:ring-0 dark:bg-transparent"
           id="subject"
           maxLength={160}
           minLength={3}
@@ -97,13 +97,13 @@ export function ContactForm() {
 
       <div className="space-y-2">
         <label
-          className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+          className="block font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ash"
           htmlFor="message"
         >
           {t("messageLabel")}
         </label>
         <Textarea
-          className="min-h-36 resize-y rounded-lg border border-slate-300 bg-white px-4 py-3 shadow-sm transition-colors hover:border-slate-400 focus-visible:border-slate-500 dark:border-white/10 dark:bg-slate-900/70 dark:text-white dark:hover:border-white/20 dark:focus-visible:border-slate-600"
+          className="min-h-32 resize-y rounded-none border-0 border-b border-line bg-transparent px-0 py-3 text-base text-bone shadow-none transition-colors placeholder:text-ash/60 hover:border-bone/30 focus-visible:border-signal focus-visible:ring-0 dark:bg-transparent"
           id="message"
           maxLength={5000}
           minLength={10}
@@ -118,8 +118,8 @@ export function ContactForm() {
           aria-live="polite"
           className={`flex items-center gap-2 rounded-lg border px-4 py-3 text-sm ${
             state.success
-              ? "border-emerald-500 bg-emerald-100 text-emerald-700 dark:border-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-300"
-              : "border-red-500 bg-red-100 text-red-700 dark:border-red-600 dark:bg-red-900/20 dark:text-red-300"
+              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+              : "border-red-500/40 bg-red-500/10 text-red-300"
           }`}
         >
           {state.success ? (
@@ -132,7 +132,7 @@ export function ContactForm() {
       )}
 
       <Button
-        className="h-12 w-full rounded-lg bg-[#315f72] px-6 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#254d5e] active:scale-[0.98] dark:bg-[#b9d4dd] dark:text-[#17252b] dark:hover:bg-[#d7e8ed] motion-reduce:transform-none"
+        className="h-14 w-full rounded-full bg-bone px-6 text-sm font-semibold text-ink transition-colors duration-500 hover:bg-signal active:scale-[0.99] motion-reduce:transform-none"
         disabled={isPending}
         type="submit"
       >

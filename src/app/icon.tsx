@@ -17,10 +17,10 @@ export default function Icon() {
           justifyContent: "center",
           width: "100%",
           height: "100%",
-          border: "1px solid rgba(52, 211, 153, 0.42)",
+          border: "1px solid rgba(0, 251, 255, 0.42)",
           borderRadius: 8,
-          color: "#f8fafc",
-          background: "linear-gradient(145deg, #111827 0%, #020617 100%)",
+          color: "#ecebe6",
+          background: "linear-gradient(145deg, #1a1a1c 0%, #0a0a0b 100%)",
           fontFamily: "sans-serif",
           fontSize: 13,
           fontWeight: 800,
@@ -29,7 +29,7 @@ export default function Icon() {
       >
         {/* İki harf küçük favicon ölçüsünde dahi okunabilir, kişisel ve geliştirici odaklı bir işaret oluşturur. */}
         <span>Y</span>
-        <span style={{ color: "#34d399" }}>E</span>
+        <span style={{ color: "#00fbff" }}>E</span>
       </div>
     ),
     size

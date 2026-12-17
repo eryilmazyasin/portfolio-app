@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { Check, Copy, Mail } from "lucide-react"
 import { useTranslations } from "next-intl"
 
-import { Button } from "@/components/ui/button"
+import { RollText } from "@/components/motion/RollText"
 
 const CONTACT_EMAIL = "info@yasineryilmaz.com"
 
@@ -33,29 +33,28 @@ export function EmailContact() {
   }
 
   return (
-    <div className="mt-7 flex flex-col items-start gap-2 sm:flex-row sm:items-center">
+    <div className="flex flex-col items-start gap-3">
       <a
-        className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-4 text-sm font-medium text-slate-700 shadow-sm backdrop-blur-xl transition-colors hover:border-slate-300 hover:bg-white hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-white/10 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:border-white/20 dark:hover:bg-slate-800 dark:hover:text-white"
+        className="roll-trigger inline-flex items-center gap-2 text-[clamp(1.25rem,2vw,1.6rem)] font-medium tracking-[-0.03em] text-bone"
         href={`mailto:${CONTACT_EMAIL}`}
       >
-        <Mail aria-hidden="true" className="size-4" />
-        {CONTACT_EMAIL}
+        <Mail aria-hidden="true" className="size-5 text-signal" />
+        <RollText text={CONTACT_EMAIL} />
       </a>
 
-      <Button
+      <button
         aria-label={isCopied ? t("emailCopied") : t("copyEmail")}
-        className="h-10 rounded-xl border-slate-200 bg-white/70 px-3.5 text-slate-700 shadow-sm backdrop-blur-xl hover:border-slate-300 hover:bg-white hover:text-slate-950 dark:border-white/10 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:border-white/20 dark:hover:bg-slate-800 dark:hover:text-white"
+        className="inline-flex h-9 items-center gap-2 rounded-full border border-line px-4 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-bone/80 transition-colors duration-300 hover:border-bone/40 hover:text-bone"
         onClick={handleCopy}
         type="button"
-        variant="outline"
       >
         {isCopied ? (
-          <Check aria-hidden="true" data-icon="inline-start" />
+          <Check aria-hidden="true" className="size-3.5 text-signal" />
         ) : (
-          <Copy aria-hidden="true" data-icon="inline-start" />
+          <Copy aria-hidden="true" className="size-3.5" />
         )}
         {isCopied ? t("emailCopied") : t("copyEmail")}
-      </Button>
+      </button>
     </div>
   )
 }

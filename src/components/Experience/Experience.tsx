@@ -1,8 +1,9 @@
-import { BriefcaseBusiness, ChevronRight } from "lucide-react"
 import { useTranslations } from "next-intl"
 
+import { ExperienceRow } from "@/components/Experience/ExperienceRow"
 import type { ExperienceProps } from "@/components/Experience/Experience.types"
-import { getYearsOfExperience } from "@/lib/experience"
+import { SectionLabel } from "@/components/motion/SectionLabel"
+import { renderAccent } from "@/lib/accent"
 
 const experienceTechnologies: Record<string, readonly string[]> = {
   "Hotel Management Automation": [
@@ -17,75 +18,72 @@ const experienceTechnologies: Record<string, readonly string[]> = {
 
 export function Experience({ experiences, locale }: ExperienceProps) {
   const t = useTranslations("Experience")
-  const yearsOfExperience = getYearsOfExperience()
+  // Kayda (veritabanına) dokunmadan, şirkete bağlı ek notlar: satırda kısa rozet, açılınca tam cümle.
+  const notes: Record<string, { badge: string; detail: string }> = {
+    "Hotel Management Automation": { badge: t("hotelBadge"), detail: t("hotelDetail") },
+  }
 
   return (
-    <section
-      aria-labelledby="experience-title"
-      className="border-t border-slate-200 bg-[#edf2f3] px-4 py-20 dark:border-slate-800 dark:bg-[#17252b] sm:px-6 sm:py-28 lg:px-8"
-      id="experience"
-    >
-      <div className="mx-auto max-w-6xl">
-        <div className="max-w-2xl" data-scroll-reveal>
-          <p className="text-sm font-medium text-[#315f72] dark:text-[#b9d4dd]">{t("sectionTitle")}</p>
-          <h2 className="mt-3 text-4xl font-semibold tracking-[-0.055em] text-slate-950 dark:text-slate-50 sm:text-5xl" id="experience-title">
-            {t("title")}
-          </h2>
-          <p className="mt-5 max-w-[60ch] text-pretty text-base leading-7 text-slate-600 dark:text-slate-300">
-            {t("description", { years: yearsOfExperience })}
-          </p>
-        </div>
-
-        <ol className="mt-12 border-t border-slate-300 dark:border-slate-600">
-          {experiences.map((experience, index) => {
-            const role = locale === "tr" ? experience.roleTr : experience.roleEn
-            const description = locale === "tr" ? experience.descriptionTr : experience.descriptionEn
-            const descriptionLines = description.split("\n").map((line) => line.trim().replace(/^•\s*/, "")).filter(Boolean)
-            const technologies = experienceTechnologies[experience.company] ?? []
-            const period = experience.isCurrent
-              ? `${experience.startDate} — ${t("present")}`
-              : [experience.startDate, experience.endDate].filter(Boolean).join(" — ")
-
-            return (
-              <li className="grid gap-5 border-b border-slate-300 py-8 dark:border-slate-600 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] md:gap-12 md:py-10" data-scroll-reveal key={experience.company}>
-                <div>
-                  <div className="flex items-center gap-2 text-sm font-medium text-[#315f72] dark:text-[#b9d4dd]">
-                    <BriefcaseBusiness aria-hidden="true" className="size-4" />
-                    {experience.companyUrl ? (
-                      <a className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2" href={experience.companyUrl} rel="noreferrer" target="_blank">
-                        {experience.company}
-                      </a>
-                    ) : experience.company}
-                  </div>
-                  <h3 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-slate-950 dark:text-slate-50">{role}</h3>
-                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{period}</p>
-                </div>
-                <div>
-                  <div className="space-y-3 text-sm leading-7 text-slate-700 dark:text-slate-200 sm:text-base">
-                    {descriptionLines.map((line) => (
-                      <div className="flex items-start gap-2" key={line}>
-                        <ChevronRight aria-hidden="true" className="mt-1.5 size-4 shrink-0 text-[#315f72] dark:text-[#b9d4dd]" />
-                        <p>{line}</p>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
-                    {technologies.map((technology) => (
-                      <span className="text-xs font-medium text-[#315f72] dark:text-[#b9d4dd]" key={technology}>{technology}</span>
-                    ))}
-                  </div>
-                  <div className="mt-4 flex flex-wrap gap-3 text-xs text-slate-500 dark:text-slate-400">
-                    {[experience.location, experience.type]
-                      .filter((detail): detail is string => Boolean(detail))
-                      .map((detail) => <span key={detail}>{detail}</span>)}
-                  </div>
-                </div>
-                <span className="sr-only">{t("itemLabel", { number: index + 1 })}</span>
-              </li>
-            )
-          })}
-        </ol>
+    <section aria-labelledby="experience-title" className="relative px-5 py-28 sm:px-8 sm:py-40" id="experience">
+      <div className="grid gap-8 lg:grid-cols-12">
+        <SectionLabel className="lg:col-span-3" label={t("label")} />
+        <h2
+          data-chroma
+          className="text-balance text-[clamp(2.6rem,6vw,6rem)] font-medium leading-[0.95] tracking-[-0.055em] lg:col-span-9"
+          data-split
+          id="experience-title"
+        >
+          {renderAccent(t("heading"))}
+        </h2>
       </div>
+
+      <ol className="mt-20 border-t border-line sm:mt-28">
+        {experiences.map((experience, index) => {
+          const role = locale === "tr" ? experience.roleTr : experience.roleEn
+          const description = locale === "tr" ? experience.descriptionTr : experience.descriptionEn
+          const note = notes[experience.company]
+          const descriptionLines = [
+            ...(note ? [note.detail] : []),
+            ...description.split("\n").map((line) => line.trim().replace(/^•\s*/, "")).filter(Boolean),
+          ]
+          const technologies = experienceTechnologies[experience.company] ?? []
+          const period = experience.isCurrent
+            ? `${experience.startDate} — ${t("present")}`
+            : [experience.startDate, experience.endDate].filter(Boolean).join(" — ")
+          const meta = [experience.location, experience.type].filter(Boolean).join(" · ")
+
+          return (
+            <ExperienceRow
+              company={experience.company}
+              index={index}
+              key={experience.company}
+              meta={meta}
+              note={note?.badge}
+              period={period}
+              role={role}
+              toggleLabel={t("toggle")}
+            >
+              <div className="relative grid gap-8 pb-12 md:grid-cols-12">
+                <ul className="space-y-3 text-[0.95rem] leading-7 text-bone/80 md:col-span-6 md:col-start-3">
+                  {descriptionLines.map((line) => (
+                    <li className="flex gap-3" key={line}>
+                      <span aria-hidden="true" className="mt-3 h-px w-4 shrink-0 bg-signal" />
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+                <ul className="flex flex-wrap content-start gap-1.5 md:col-span-3 md:col-start-10">
+                  {technologies.map((technology) => (
+                    <li className="rounded-full border border-line bg-ink px-2.5 py-1 font-mono text-[0.66rem] uppercase tracking-[0.08em] text-bone/70" key={technology}>
+                      {technology}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </ExperienceRow>
+          )
+        })}
+      </ol>
     </section>
   )
 }

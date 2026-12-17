@@ -321,52 +321,27 @@ const skillSeed = skillDefinitions.map(
   (skill, index): SkillInsert => ({ ...skill, order: index + 1 }),
 );
 
+// Kayıtlar tek INSERT ile eklenir ve aynı created_at değerini alır; site listeyi id'ye göre tersten
+// sıraladığı için dizinin sonundaki proje ilk görünür.
 const projectSeed = [
   {
-    slug: "developer-portfolio-platform",
-    titleTr: "Geliştirici Portföyü ve Platformu",
-    titleEn: "Developer Portfolio & Platform",
+    slug: "gencoglu-ergun",
+    titleTr: "Gençoğlu Ergün Hukuk Bürosu",
+    titleEn: "Gençoğlu Ergün Law Firm",
     summaryTr:
-      "Next.js, TypeScript, PostgreSQL ve Drizzle ORM ile geliştirilen; önbellekleme, CI/CD ve Docker altyapısına sahip kişisel geliştirici platformu.",
+      "Detroit Digital ve Dimba bünyesinde HTML, CSS ve JavaScript kullanılarak tamamlanan kurumsal avukatlık web sitesi.",
     summaryEn:
-      "A personal developer platform built with Next.js, TypeScript, PostgreSQL, and Drizzle ORM, supported by caching, CI/CD, and Docker infrastructure.",
+      "A corporate law firm website completed with HTML, CSS, and JavaScript while working with Detroit Digital and Dimba.",
     descriptionTr:
-      "• Next.js, TypeScript ve React Server Components kullanılarak sıfırdan kişisel geliştirici portföyü geliştirildi.\n• PostgreSQL üzerinde Drizzle ORM ile ilişkisel veritabanı şeması tasarlandı; önbellekleme ve rate limiting için Redis entegre edildi.\n• GitHub Actions ile otomatik CI/CD süreçleri kuruldu ve uygulama Docker ile konteynerleştirildi.",
+      "• Hukuk bürosunun hizmetlerini ve kurumsal kimliğini açık, responsive bir arayüzle sunan web sitesi geliştirildi.\n• Frontend uygulaması HTML, CSS ve JavaScript kullanılarak Detroit Digital ve Dimba bünyesinde tamamlandı.",
     descriptionEn:
-      "• Built a personal developer portfolio from scratch using Next.js, TypeScript, and React Server Components.\n• Designed a relational PostgreSQL schema with Drizzle ORM and integrated Redis for caching and rate limiting.\n• Implemented automated CI/CD workflows with GitHub Actions and containerized the application with Docker.",
-    techStack: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Drizzle ORM",
-      "Redis",
-      "Docker",
-      "GitHub Actions",
-    ],
-    githubUrl: "https://github.com/eryilmazyasin/portfolio-app",
-    liveUrl: "https://yasineryilmaz.com",
+      "• Developed a responsive website presenting the law firm's services and corporate identity through a clear interface.\n• Completed the frontend implementation with HTML, CSS, and JavaScript while working with Detroit Digital and Dimba.",
+    techStack: ["HTML5", "CSS3", "JavaScript"],
+    githubUrl: null,
+    liveUrl: "https://gencogluergun.av.tr",
     imageUrl: null,
     isFeatured: true,
-    order: 1,
-  },
-  {
-    slug: "easyjot",
-    titleTr: "EasyJot — Kişisel Finans Takip Uygulaması",
-    titleEn: "EasyJot — Personal Finance Tracker",
-    summaryTr:
-      "Next.js, Node.js, PostgreSQL ve Drizzle ORM ile geliştirilen, çoklu Docker konteyner mimarisine sahip full-stack finans takip uygulaması.",
-    summaryEn:
-      "A full-stack personal finance tracker built with Next.js, Node.js, PostgreSQL, and Drizzle ORM using a multi-container Docker architecture.",
-    descriptionTr:
-      "• Kişisel finans ve gider takibi için çoklu Docker konteyner mimarisine sahip full-stack bir uygulama geliştirildi.\n• PostgreSQL üzerinde Drizzle ORM ile ilişkisel veri modelleri tasarlandı ve yerel geliştirme ortamları yapılandırıldı.",
-    descriptionEn:
-      "• Developed a full-stack personal finance and expense tracking application with a multi-container Docker architecture.\n• Designed relational PostgreSQL models with Drizzle ORM and configured reproducible local development environments.",
-    techStack: ["Next.js", "Node.js", "PostgreSQL", "Drizzle ORM", "Docker"],
-    githubUrl: "https://github.com/eryilmazyasin/easyjot",
-    liveUrl: null,
-    imageUrl: null,
-    isFeatured: true,
-    order: 2,
+    order: 5,
   },
   {
     slug: "sporcudiyetisyenim",
@@ -383,25 +358,6 @@ const projectSeed = [
     techStack: ["WordPress"],
     githubUrl: null,
     liveUrl: "https://sporcudiyetisyenim.com",
-    imageUrl: null,
-    isFeatured: true,
-    order: 3,
-  },
-  {
-    slug: "gencoglu-ergun",
-    titleTr: "Gençoğlu Ergün Hukuk Bürosu",
-    titleEn: "Gençoğlu Ergün Law Firm",
-    summaryTr:
-      "Detroit Digital ve Dimba bünyesinde HTML, CSS ve JavaScript kullanılarak tamamlanan kurumsal avukatlık web sitesi.",
-    summaryEn:
-      "A corporate law firm website completed with HTML, CSS, and JavaScript while working with Detroit Digital and Dimba.",
-    descriptionTr:
-      "• Hukuk bürosunun hizmetlerini ve kurumsal kimliğini açık, responsive bir arayüzle sunan web sitesi geliştirildi.\n• Frontend uygulaması HTML, CSS ve JavaScript kullanılarak Detroit Digital ve Dimba bünyesinde tamamlandı.",
-    descriptionEn:
-      "• Developed a responsive website presenting the law firm's services and corporate identity through a clear interface.\n• Completed the frontend implementation with HTML, CSS, and JavaScript while working with Detroit Digital and Dimba.",
-    techStack: ["HTML5", "CSS3", "JavaScript"],
-    githubUrl: null,
-    liveUrl: "https://gencogluergun.av.tr",
     imageUrl: null,
     isFeatured: true,
     order: 4,
@@ -423,7 +379,45 @@ const projectSeed = [
     liveUrl: "https://yildizemre.com/",
     imageUrl: null,
     isFeatured: true,
-    order: 0,
+    order: 3,
+  },
+  {
+    slug: "agackakan-tattoo",
+    titleTr: "Ağaçkakan Tattoo",
+    titleEn: "Ağaçkakan Tattoo",
+    summaryTr:
+      "Bir dövme stüdyosu için gerçek eser fotoğraflarını sinematik geçişler ve kaydırmaya bağlı hareketle sunan, karanlık temalı Next.js web sitesi.",
+    summaryEn:
+      "A dark, cinematic Next.js website for a tattoo studio that presents real work photography through film-like transitions and scroll-linked motion.",
+    descriptionTr:
+      "• Stüdyonun eserlerini ve sanatçısını film geçişleri, native CSS view timeline ile kaydırmaya bağlı hareket ve klavye erişimli bir eser inceleme görünümüyle sunan site geliştirildi.\n• Galeri siyah-beyaz sunulup hover ve odakta gerçek renklere açılıyor; hareket azaltma tercihine ve mobile göre uyarlanıyor.\n• Metadata API, LocalBusiness JSON-LD, dinamik Open Graph görseli ve sitemap ile yerel aramaya hazır bir SEO altyapısı kuruldu.",
+    descriptionEn:
+      "• Built a site that presents the studio's work and artist through film-like transitions, scroll-linked motion with native CSS view timelines, and a keyboard-accessible artwork viewer.\n• The gallery is shown in black and white and opens to true color on hover and focus, adapting to mobile and reduced-motion preferences.\n• Set up a local-search-ready SEO foundation with the Metadata API, LocalBusiness JSON-LD, a dynamic Open Graph image, and a sitemap.",
+    techStack: ["Next.js", "TypeScript", "CSS View Timelines", "JSON-LD"],
+    githubUrl: null,
+    liveUrl: "https://agackakan-tattoo.vercel.app/",
+    imageUrl: null,
+    isFeatured: true,
+    order: 2,
+  },
+  {
+    slug: "akarsu-makine",
+    titleTr: "Akarsu Makine — Kuyumcu Makineleri",
+    titleEn: "Akarsu Makine — Jewelry Machinery",
+    summaryTr:
+      "Kuyumculara bilezik presi ve şekillendirme kalıbı üreten bir atölye için kaydırmaya bağlı ürün anlatımıyla geliştirilen, Cloudflare üzerinde yayınlanan Next.js tanıtım sitesi.",
+    summaryEn:
+      "A Next.js showcase site for a workshop that makes bangle presses and forming dies for jewelers, featuring scroll-driven product storytelling and deployed on Cloudflare.",
+    descriptionTr:
+      "• Atölyenin pres ve kalıp ürünlerini kaydırmaya bağlı hero, ürün vitrini ve süreç anlatımıyla sunan site Next.js ve Motion ile geliştirildi.\n• Satış yerine iletişime odaklanan yapı kuruldu; telefon, WhatsApp ve e-posta dönüşümleri ön plana çıkarıldı.\n• Site statik export olarak Cloudflare Workers üzerinde yayınlanıyor ve GitHub Actions ile her push'ta otomatik olarak deploy ediliyor.",
+    descriptionEn:
+      "• Built the site with Next.js and Motion, presenting the workshop's presses and dies through a scroll-driven hero, product showcase, and process story.\n• Designed the structure around contact rather than sales, putting phone, WhatsApp, and email conversions first.\n• The site ships as a static export on Cloudflare Workers and deploys automatically on every push via GitHub Actions.",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Motion", "Cloudflare Workers"],
+    githubUrl: null,
+    liveUrl: "https://akarsumakine.com",
+    imageUrl: null,
+    isFeatured: true,
+    order: 1,
   },
 ] satisfies ProjectInsert[];
 

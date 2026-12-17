@@ -1,58 +1,97 @@
-import { ArrowUpRight, BriefcaseBusiness, GitFork } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { ContactForm } from "@/components/Contact/ContactForm"
 import { EmailContact } from "@/components/Contact/EmailContact"
+import { LocalTime } from "@/components/motion/LocalTime"
+import { Magnetic } from "@/components/motion/Magnetic"
+import { RollText } from "@/components/motion/RollText"
 import { ScrollToSection } from "@/components/ScrollToSection/ScrollToSection"
+import { SectionLabel } from "@/components/motion/SectionLabel"
+import { renderAccent } from "@/lib/accent"
 
 const socialLinks = [
-  { label: "GitHub", href: "https://github.com/eryilmazyasin", icon: GitFork },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/eryilmazyasin/", icon: BriefcaseBusiness },
+  { label: "GitHub", href: "https://github.com/eryilmazyasin" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/eryilmazyasin/" },
 ] as const
 
 export function Contact() {
   const t = useTranslations("Contact")
 
   return (
-    <section
-      aria-labelledby="contact-title"
-      className="border-t border-slate-200 bg-[#edf2f3] px-4 pt-20 dark:border-slate-800 dark:bg-[#17252b] sm:px-6 sm:pt-28 lg:px-8"
-      id="contact"
-    >
-      <div className="mx-auto max-w-6xl">
-        <div className="grid gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-16">
-          <div data-scroll-reveal>
-            <p className="text-sm font-medium text-[#315f72] dark:text-[#b9d4dd]">{t("eyebrow")}</p>
-            <h2 className="mt-3 text-4xl font-semibold tracking-[-0.055em] text-slate-950 dark:text-slate-50 sm:text-5xl" id="contact-title">
-              {t("title")}
-            </h2>
-            <p className="mt-5 max-w-[45ch] text-pretty text-base leading-7 text-slate-600 dark:text-slate-300">{t("subtitle")}</p>
-            <EmailContact />
+    <section aria-labelledby="contact-title" className="relative overflow-hidden px-5 pt-28 sm:px-8 sm:pt-40" id="contact">
+      <div className="grid gap-8 lg:grid-cols-12">
+        <SectionLabel className="lg:col-span-3" label={t("label")} />
+        <h2
+          data-chroma
+          className="text-balance text-[clamp(3rem,8.4vw,9rem)] font-medium leading-[0.92] tracking-[-0.06em] lg:col-span-9"
+          data-split
+          id="contact-title"
+        >
+          {renderAccent(t("heading"))}
+        </h2>
+      </div>
+
+      <div className="mt-20 grid gap-14 sm:mt-28 lg:grid-cols-12">
+        <div className="flex flex-col gap-10 lg:col-span-4 lg:col-start-1" data-reveal>
+          <p className="max-w-[38ch] text-pretty text-base leading-7 text-bone/75">{t("subtitle")}</p>
+          <EmailContact />
+          <Magnetic className="self-start" strength={0.4}>
+            <a
+              className="group/circle relative grid size-40 place-items-center overflow-hidden rounded-full bg-signal text-ink sm:size-48"
+              href="mailto:info@yasineryilmaz.com"
+            >
+              <span aria-hidden="true" className="absolute inset-0 translate-y-full rounded-full bg-bone transition-transform duration-700 ease-expo group-hover/circle:translate-y-0" />
+              <span className="relative flex flex-col items-center gap-1 text-sm font-medium">
+                <ArrowUpRight aria-hidden="true" className="size-6 transition-transform duration-700 ease-expo group-hover/circle:rotate-45" />
+                {t("circle")}
+              </span>
+            </a>
+          </Magnetic>
+        </div>
+
+        <div className="rounded-[1.25rem] border border-line bg-ink-2/80 p-6 backdrop-blur sm:p-10 lg:col-span-7 lg:col-start-6" data-reveal data-reveal-delay={0.1}>
+          <ContactForm />
+        </div>
+      </div>
+
+      <footer className="mt-32 sm:mt-44">
+        <div className="h-px bg-line" data-rule />
+        <div className="grid gap-8 py-8 text-sm md:grid-cols-12">
+          <div className="md:col-span-3">
+            <p className="eyebrow">{t("localTime")}</p>
+            <p className="mt-2 text-bone">
+              <LocalTime /> <span className="text-ash">GMT+3</span>
+            </p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900/65 sm:p-8" data-scroll-reveal>
-            <ContactForm />
+          <nav aria-label={t("socialNavigationLabel")} className="md:col-span-4 md:col-start-5">
+            <p className="eyebrow">{t("socials")}</p>
+            <ul className="mt-2 flex gap-6">
+              {socialLinks.map((link) => (
+                <li key={link.label}>
+                  <a className="roll-trigger inline-flex items-center gap-1 text-bone" href={link.href} rel="noreferrer" target="_blank">
+                    <RollText text={link.label} />
+                    <ArrowUpRight aria-hidden="true" className="size-3.5 text-signal" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="flex items-end justify-between gap-6 md:col-span-4 md:col-start-9">
+            <p className="text-ash">{t("copyright")}</p>
+            <ScrollToSection className="roll-trigger shrink-0 text-bone" targetId="top">
+              <RollText text={`${t("backToTop")} ↑`} />
+            </ScrollToSection>
           </div>
         </div>
 
-        <footer className="mt-20 flex flex-col gap-5 border-t border-slate-300 py-8 text-sm text-slate-600 dark:border-slate-600 dark:text-slate-300 sm:mt-28 sm:flex-row sm:items-center sm:justify-between">
-          <p>{t("copyright")}</p>
-          <nav aria-label={t("socialNavigationLabel")} className="flex items-center gap-4">
-            {socialLinks.map((link) => {
-              const Icon = link.icon
-              return (
-                <a className="group inline-flex items-center gap-2 font-medium text-slate-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-slate-200" href={link.href} key={link.label} rel="noreferrer" target="_blank">
-                  <Icon aria-hidden="true" className="size-4" />
-                  {link.label}
-                  <ArrowUpRight aria-hidden="true" className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none" />
-                </a>
-              )
-            })}
-          </nav>
-          <ScrollToSection aria-label={t("backToTop")} className="sr-only focus:not-sr-only focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-slate-950 dark:focus:bg-slate-900 dark:focus:text-white" targetId="top">
-            {t("backToTop")}
-          </ScrollToSection>
-        </footer>
-      </div>
+        {/* Sayfanın sonunu mühürleyen dev imza; "y" harfinin kuyruğu da dahil tamamı görünür. */}
+        <div aria-hidden="true" className="select-none overflow-x-clip pt-6">
+          <p className="whitespace-nowrap pb-[0.12em] text-center text-[18.5vw] font-semibold leading-[0.8] tracking-[-0.07em] text-bone" data-chroma data-reveal>
+            Eryılmaz<span className="text-signal">.</span>
+          </p>
+        </div>
+      </footer>
     </section>
   )
 }

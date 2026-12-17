@@ -26,16 +26,16 @@ export default async function RootLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className="h-full antialiased"
+      className="h-full bg-ink antialiased"
     >
       <body
-        className="min-h-full flex flex-col bg-background text-foreground"
+        className="min-h-full flex flex-col bg-ink text-bone"
         suppressHydrationWarning
       >
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
-          enableSystem
+          forcedTheme="dark"
           disableTransitionOnChange
         >
           {children}

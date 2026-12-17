@@ -10,14 +10,14 @@
     "skills": "Skills",
     "experience": "Experience",
     "projects": "Projects",
-    "contact": "Get in touch",
-    "homeLabel": "Go to the home section",
+    "contact": "Let's talk",
     "role": "Frontend · Full Stack",
     "mainNavigationLabel": "Main navigation",
     "openMenu": "Open menu",
     "navigationTitle": "Navigation",
     "navigationDescription": "Explore the portfolio sections.",
-    "mobileNavigationLabel": "Mobile navigation"
+    "mobileNavigationLabel": "Mobile navigation",
+    "menu": "Menu"
   },
   "Hero": {
     "badge": "Available for new projects & roles",
@@ -26,21 +26,20 @@
     "ctaProjects": "Explore Projects",
     "ctaAbout": "About Me",
     "ctaSkills": "My Skills",
-    "location": "Istanbul, Turkey",
     "explore": "Explore",
-    "scrollLabel": "Scroll to the next section"
+    "scrollLabel": "Scroll to the next section",
+    "tagline": "I design and engineer *fast, refined* web products — from pixel-perfect interfaces to the servers behind them.",
+    "scroll": "Scroll",
+    "role1": "Frontend & Full-Stack Developer",
+    "role2": "Interface Engineer",
+    "role3": "Next.js & React Specialist",
+    "role4": "Product-minded Builder"
   },
   "GithubStats": {
     "liveProfile": "Live GitHub profile",
     "repositories": "Repositories",
     "followers": "Followers",
     "profileLabel": "Open {username}'s GitHub profile"
-  },
-  "LiveStatusBadge": {
-    "activeStatus": "Actively building & contributing",
-    "contributions": "{count}+ contributions this year",
-    "repositories": "{count} public repositories",
-    "profileLabel": "Open {username}'s live GitHub activity"
   },
   "Skills": {
     "sectionTitle": "Areas of Expertise",
@@ -56,7 +55,9 @@
     "devopsDesc": "Containerized infrastructure, cloud platforms, and automated delivery pipelines.",
     "toolingTitle": "Tooling",
     "toolingDesc": "Build systems, code-quality workflows, and design collaboration tools.",
-    "otherDesc": "Supporting technologies used across the product lifecycle."
+    "otherDesc": "Supporting technologies used across the product lifecycle.",
+    "label": "Stack",
+    "heading": "Tools I *trust* in production."
   },
   "Experience": {
     "sectionTitle": "Career Journey",
@@ -72,7 +73,12 @@
     "previousRole": "Frontend Developer",
     "previousPeriod": "Previous experience · 2.5+ years total",
     "previousDescription": "I developed reusable, scalable, and user-focused interface architectures for e-commerce products and corporate web projects.",
-    "itemLabel": "Experience {number}"
+    "itemLabel": "Experience {number}",
+    "label": "Experience",
+    "heading": "Where I've *grown* as an engineer.",
+    "toggle": "Toggle details",
+    "hotelBadge": "My own freelance project · Still supported",
+    "hotelDetail": "A freelance project I took on independently: I designed and built the system from day one, and I still maintain it, support it and ship new features."
   },
   "Projects": {
     "sectionTitle": "Featured Works",
@@ -85,7 +91,15 @@
     "githubSoon": "GitHub link coming soon",
     "liveDemoSoon": "Live demo link coming soon",
     "githubAria": "View {project} on GitHub",
-    "liveDemoAria": "Open the live demo for {project}"
+    "liveDemoAria": "Open the live demo for {project}",
+    "label": "Selected work",
+    "heading": "Things I've *built* and shipped.",
+    "viewCursor": "Open",
+    "private": "Private project",
+    "archiveLabel": "Archive",
+    "archiveNote": "// not found, not forgotten",
+    "archiveText": "Only work that's still live makes it here. Many of the countless projects I built at the companies I've worked with have since been retired — campaigns ended, products moved on, and their links now return 404. What they taught me lives on in every project here.",
+    "archiveLink": "More on GitHub"
   },
   "Contact": {
     "eyebrow": "Let's work together",
@@ -109,6 +123,15 @@
     "socialNavigationLabel": "Social media links",
     "backToTop": "Back to top",
     "emailSubject": "Portfolio inquiry — {name}",
-    "emailBody": "Name: {name}\nEmail: {email}\n\nMessage:\n{message}"
+    "emailBody": "Name: {name}\nEmail: {email}\n\nMessage:\n{message}",
+    "label": "Contact",
+    "heading": "Let's build something *remarkable*.",
+    "circle": "Write to me",
+    "localTime": "Local time",
+    "socials": "Elsewhere"
+  },
+  "About": {
+    "label": "About",
+    "manifesto": "I'm Yasin — a frontend engineer who treats interfaces as *craft*. For {years}+ years I've been turning complex products into experiences that feel *effortless*: fast to load, clear to use and built to scale. From React architecture to Node.js services and Docker deployments, I own the whole journey — first commit to production."
   }
 }
